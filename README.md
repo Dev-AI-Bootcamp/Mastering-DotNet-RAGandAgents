@@ -4,8 +4,7 @@
 You need to create an "appsettings.json" that looks like this:
 
 {
-  "OPENAI_API_KEY": "YOUR_API_KEY_HERE",
-  "OPENAI_MODEL": "gpt-5-mini",
-  "OPENAI_ORG_ID": "Just ignore this",
-  "BING_API_KEY": "Only if you want to do a RAG with a website."
+  "OPENAI_API_KEY": "Get them from https://platform.openai.com/settings/organization/api-keys",
+  "OPENAI_MODEL": "gpt-5-nano",
+  "OPENAI_ORG_ID": "Get this as the 'Organization ID' from https://platform.openai.com/settings/organization/general"
 }
