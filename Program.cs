@@ -13,18 +13,17 @@ class Program
             .AddJsonFile("appsettings.json")
             .Build();
 
-        var apiKey = configuration["OPENAI_API_KEY"];
-        var model = configuration["OPENAI_MODEL"];
-        var orgId = configuration["OPENAI_ORG_ID"];
-        var bingApiKey = configuration["BING_API_KEY"];
+        string apiKey = configuration["OPENAI_API_KEY"].ToString();
+        string model = configuration["OPENAI_MODEL"].ToString();
+        string orgId = configuration["OPENAI_ORG_ID"].ToString();
 
-        if (string.IsNullOrEmpty(apiKey) || string.IsNullOrEmpty(model) || string.IsNullOrEmpty(bingApiKey))
+        if (string.IsNullOrEmpty(apiKey) || string.IsNullOrEmpty(model))
         {
             Console.WriteLine("Please set the OPENAI_API_KEY, OPENAI_MODEL, and BING_API_KEY in appsettings.json.");
             return;
         }
 
-        await RAG.RunAsync(apiKey, model, orgId, bingApiKey);
+        await RAG.RunAsync(apiKey, model, orgId);
         await AgentPersona.RunAsync(apiKey, model, orgId);
         await ToolCalling.RunAsync(apiKey, model, orgId);
     }

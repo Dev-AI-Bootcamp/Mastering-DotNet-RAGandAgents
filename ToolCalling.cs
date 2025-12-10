@@ -17,7 +17,7 @@ namespace MasteringDotNetRAGandAgents
                 .Build();
 
             // Add the weather tool
-            kernel.ImportPluginFromObject(new WeatherPlugin(), "Weather");
+            kernel.ImportPluginFromObject(new WeatherPlugin(),"GetWeather");
 
             // Create a prompt that requires tool calling
             var prompt = "Do I need a raincoat if I'm going to Paris today?";
